@@ -5,4 +5,4 @@
 Six fictional artifacts. Use a mouse or touch. Switch between English and Chinese with the globe button. Music and tool sounds have separate controls. Progress stays in your browser.
 
 ### Music
-[The Entertainer](https://www.loc.gov/item/2023864238/) by Scott Joplin, published by John Stark & Son in 1902. This game uses a looping adaptation of the public-domain ragtime theme with synthesized mallets, plucked strings, bass and reed. No third-party recording is used.
+《新货出土》A / Freshly Unearthed A is an instrumental generated with Mureka AI V9.5, inspired by [The Entertainer](https://www.loc.gov/item/2023864238/) by Scott Joplin (1902). The full track loops during play and gets quieter while you work on an object.

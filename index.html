@@ -1533,43 +1533,60 @@ $('yes').onclick=()=>{$('confirm').close();fx.hit('click');if(pending)gallery();
 window.addEventListener('resize',updateHeader);
 document.body.style.setProperty('--wall','url('+pack.studio+')');document.body.style.setProperty('--room','url('+pack.saleroom+')');
 read();if(muted)fx.mute(true);gallery();
-</script><script>const musicAsset="assets/63c8e3dc6d1181.mp3";// Scott Joplin, The Entertainer, John Stark & Son, 1902.
-// A-strain adaptation rendered with synthesized instruments for this game.
+</script><script>const musicAsset="assets/126a8742511412.mp3";// 新货出土 · A (Mureka V9.5). Stream the full selection and retain the original volume controls.
 (() => {
  const pref='factory.rag.music',el=document.getElementById('music');
- let enabled=true,context,bus,source,loading,interacted=false,duck=false,timer;
+ let enabled=true,context,bus,player,source,interacted=false,duck=false,timer,failed=false;
  try{enabled=localStorage.getItem(pref)!=='off'}catch{}
  function paint(){
-   const label=(document.documentElement.lang.startsWith('zh')?(enabled?'关闭音乐':'开启音乐'):(enabled?'Mute music':'Play music'))+' · The Entertainer (Scott Joplin, 1902)';
-   el.setAttribute('aria-label',label);el.title=label;el.setAttribute('aria-pressed',String(enabled));el.classList.toggle('off',!enabled)
+   const zh=document.documentElement.lang.startsWith('zh');
+   const label=(zh?(enabled?'关闭音乐':'开启音乐')+' · 新货出土 A · 天工音乐 AI':(enabled?'Mute music':'Play music')+' · Freshly Unearthed A · Mureka AI');
+   el.setAttribute('aria-label',label);el.title=label;el.setAttribute('aria-pressed',String(enabled&&!failed));el.classList.toggle('off',!enabled||failed)
  }
- function volume(){if(bus){const t=context.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setTargetAtTime(enabled&&!document.hidden?(duck?.066:.174):0,t,duck||!enabled?.028:.18)}}
+ function volume(){
+   const amount=enabled&&!document.hidden?(duck?.066:.174):0;
+   if(bus){
+     const t=context.currentTime;bus.gain.cancelScheduledValues(t);
+     bus.gain.setTargetAtTime(amount,t,duck||!enabled?.028:.18)
+   }else if(player)player.volume=amount;
+ }
+ function pause(){
+   if(player&&!player.paused)player.pause();
+   if(context?.state==='running')context.suspend().catch(()=>{})
+ }
  function run(){
    if(!enabled||!interacted||document.hidden)return;
-   try{
-    if(!context){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;context=new Ctx();
-     bus=context.createGain();bus.gain.value=0;bus.connect(context.destination)}
-    if(context.state!=='running')context.resume().catch(()=>{});
-    volume();if(source||loading)return;
-    loading=fetch(musicAsset).then(res=>{if(!res.ok)throw Error('audio load '+res.status);return res.arrayBuffer()})
-    .then(data=>context.decodeAudioData(data)).then(buffer=>{
-     source=context.createBufferSource();source.buffer=buffer;source.loop=true;
-     source.loopEnd=Math.min(buffer.duration,1536000/44100);source.connect(bus);source.start();volume()
-    }).catch(()=>{loading=null;source=null;el.classList.add('off')})
-   }catch{el.classList.add('off')}
+   if(!player){
+     player=new Audio();player.loop=true;player.preload='metadata';
+     player.addEventListener('error',()=>{failed=true;paint()});
+     player.addEventListener('playing',()=>{failed=false;paint()});
+     const Ctx=window.AudioContext||window.webkitAudioContext;
+     if(Ctx)try{
+       context=new Ctx();source=context.createMediaElementSource(player);
+       bus=context.createGain();bus.gain.value=0;source.connect(bus);bus.connect(context.destination)
+     }catch{bus=null}
+     player.src=musicAsset;
+   }
+   if(context&&context.state!=='running')context.resume().catch(()=>{});
+   volume();
+   if(player.error)player.load();
+   if(player.paused)player.play().catch(e=>{if(e.name!=='AbortError'&&player.paused&&enabled){failed=true;paint()}});
  }
- el.addEventListener('click',()=>{enabled=!enabled;interacted=true;try{localStorage.setItem(pref,enabled?'on':'off')}catch{}
-  paint();if(enabled)run();else volume()
+ el.addEventListener('click',()=>{
+   enabled=failed||!enabled;interacted=true;failed=false;
+   try{localStorage.setItem(pref,enabled?'on':'off')}catch{}
+   paint();if(enabled)run();else{volume();pause()}
  });
  function start(e){
-  if(el.contains(e.target))return;interacted=true;clearTimeout(timer);duck=e.target.id==='game';run();volume();
-  if(duck)timer=setTimeout(release,4000)
+   if(el.contains(e.target))return;
+   interacted=true;clearTimeout(timer);duck=e.target.id==='game';run();
+   if(duck)timer=setTimeout(release,4000)
  }
  function release(){clearTimeout(timer);timer=setTimeout(()=>{duck=false;volume()},320)}
- document.addEventListener('pointerdown',start,true);document.addEventListener('keydown',start,true);
+ document.addEventListener('pointerdown',start,true);
+ document.addEventListener('keydown',start,true);
  document.addEventListener('pointerup',release,true);document.addEventListener('pointercancel',release,true);
- document.addEventListener('click',e=>{if(!interacted)start(e)},true);
- function pause(){if(context?.state==='running')context.suspend().catch(()=>{})}
+ document.addEventListener('click',e=>{if(!el.contains(e.target)&&(!interacted||player?.paused||context?.state==='suspended'))start(e)},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else run()});
  window.addEventListener('pagehide',pause);window.addEventListener('pageshow',run);
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
