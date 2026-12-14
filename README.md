@@ -1,4 +1,4 @@
-# 假古董工厂 · Fake Antique Factory
+# 鉴定为真 · Missing Antiquities
 
 [Play in a browser · 网页试玩](https://neohsiung-cloud.github.io/fake-antique-factory/)
 
