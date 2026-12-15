@@ -277,6 +277,61 @@ body[data-step="5"] #desk{width:min(720px,100%)}
  #orders .status{height:25px;width:25px}
  #future .questionMark{font-size:43px}
 }
+
+#quality,#change{display:none;position:absolute;z-index:3;right:2.5%;pointer-events:none;font-variant-numeric:tabular-nums}
+#quality{top:3%;align-items:flex-end;flex-direction:column;gap:5px}
+body:is([data-step="2"],[data-step="3"]) :is(#quality,#change){display:flex}
+#estimate,#patinaTime{display:flex;align-items:center;gap:5px;line-height:1.1;background:linear-gradient(#132e2ef5,#031313e8);border:1px solid #ecc481;border-radius:30px;padding:6px 11px;color:#ffe5a3;font-weight:900;font-size:17px;box-shadow:0 3px 7px #030f1488}
+#estimate span{font-size:.78em;font-weight:700;letter-spacing:.04em}
+#estimate svg,.resultHead svg{width:1.2em;height:1.2em;stroke:none;vertical-align:middle}
+#patinaTime{color:#abffe2;justify-content:center;border-color:#52e5b2;overflow:hidden;position:relative;min-width:6em;padding-bottom:8px}
+#patinaTime svg{width:1.04em;height:1.04em;stroke-width:2.3}
+#patinaTime b{width:3.1em;text-align:right}
+#clockFill{height:4px;position:absolute;left:0;bottom:0;width:100%;transform-origin:left;background:currentColor}
+#quality[data-tone="warn"] :is(#estimate,#patinaTime){background:#561e11ea;color:#ffe2af;border-color:#ff8947}
+#change{top:40%;right:5%;opacity:0;color:#fff4d2;padding:4px 12px;border-radius:24px;border:2px solid #ffbe71;background:#ab3019;box-shadow:0 5px 12px #0008;font-size:clamp(18px,4vw,28px);font-weight:900}
+#change.jump{animation:fallCost 1.25s both}
+@keyframes fallCost{0%{opacity:0;transform:translateY(18px) scale(.72)}16%,68%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-32px)}}
+.auctionReport{width:min(450px,100%);text-align:center;color:#fff2cb;background:linear-gradient(135deg,#17433e,#081f25);border:1.5px solid #e6bc6c;box-shadow:0 4px 0 #623e25,0 9px 14px #0006;padding:7px 12px 9px;border-radius:17px}
+.resultHead,.losses{display:flex;justify-content:center;align-items:center;gap:5px 8px;flex-wrap:wrap}
+.resultHead strong{font-size:clamp(22px,4vmin,29px);color:#ffdc83;letter-spacing:.01em}
+.resultHead svg{margin-right:.24em}
+.resultHead small{font-size:.55em;color:#f9e2ad}
+.resultHead em{font:800 14px/1.3 system-ui;color:#532912;border-radius:6px;background:linear-gradient(#ffefad,#f6b354);padding:3px 7px;transform:rotate(-3deg)}
+.losses span{background:#061a1b99;font-size:14px;border-radius:9px;padding:3px 7px;color:#f9edd6;font-weight:650}
+.losses b{color:#ffa27a}
+.losses .pure,.auctionReport p{color:#9fe8cd;font-weight:700;font-size:14px}
+.auctionReport p{margin-top:4px}
+#rankGoal{color:#a4efd8;font-weight:760;font-size:14px;text-align:center;margin-bottom:10px}
+#album #rankGoal{display:block}
+#orders .bestSeal{position:absolute;bottom:4%;right:4%;z-index:2;color:#ffe398;background:#072727e8;box-shadow:0 2px 5px #0009;border-radius:7px;border:1px solid #ddb675;padding:3px 7px;font-size:12px;font-weight:800}
+body[data-step="7"] #play{--field:min(695px,calc(150svh - 636px),100%);margin-top:8px}
+body[data-step="7"] #desk{margin-top:13px}
+body[data-step="7"] .track{margin:8px auto}
+body[data-step="7"] #tools{margin-top:10px}
+@media(max-width:540px){
+ #estimate,#patinaTime{font-size:13px;padding:4px 7px}
+ #patinaTime{padding-bottom:6px}
+ #clockFill{height:3px}
+ #quality{gap:3px}
+ #orders .bestSeal{font-size:10px}
+ body[data-step="7"] #dialogue{min-height:72px}
+ body[data-step="7"] #stage{max-width:min(100%,max(242px,calc(150svh - 540px)));min-width:0}
+ .auctionReport{padding:5px 5px 7px}
+ .losses{gap:3px}
+ .losses span,.auctionReport p{font-size:12px}
+}
+.resultHead strong{display:inline-flex;align-items:center;gap:4px}
+.resultHead strong svg{margin-right:0}
+#quality[data-tone="warn"] #estimate{border-color:#ff9966}
+body[data-step="2"] #quality[data-tone="warn"] #estimate{color:#b9ffe1;background:#07392eee;border-color:#62ffb7}
+@media(max-width:540px){#tip{max-width:96%;white-space:normal;width:max-content}}
+
+.auctionReport .newRecord{color:#ffdf8a}
+#orders .bestSeal{pointer-events:none;line-height:1.2}
+#orders .bestSeal.perfect{background:linear-gradient(140deg,#fff2b2,#f5b64f);color:#4e250f}
+#rankGoal{line-height:1.4}
+@media (prefers-reduced-motion:reduce){#change.jump{animation-timing-function:steps(2)}}
 </style></head><body data-step="-1">
 <div id="opening" role="status">
   <img alt="" width="72" height="72">
@@ -329,6 +384,11 @@ body[data-step="5"] #desk{width:min(720px,100%)}
 <nav id="steps"></nav>
 <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div><b id="percent">0%</b></div>
 <div id="stage"><span id="passPips" hidden><i>1</i><i>2</i></span><canvas id="game" width="1536" height="1024"></canvas>
+<div id="quality">
+ <div id="estimate"></div>
+ <div id="patinaTime" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M12 14l3-5M9 2h6m-3 0v3.5m6 2L20 5"/></svg><b></b><i id="clockFill"></i></div>
+</div>
+<div id="change" role="status"></div>
 <div id="tip"></div><div id="price" hidden></div></div>
 <div id="desk"><div id="dialogue"><img id="avatar" alt=""><div id="words"><h2 id="title"></h2><p id="msg" aria-live="polite"></p></div></div>
 <button id="next" disabled></button></div>
@@ -339,6 +399,7 @@ body[data-step="5"] #desk{width:min(720px,100%)}
 <dialog id="album" class="shelfPopup" aria-labelledby="albumName">
  <button id="closeAlbum"><svg><use href="#cross"/></svg></button>
  <h2 id="albumName"></h2><img id="albumPhoto" alt=""><div id="albumSale"></div>
+ <div id="rankGoal"></div>
  <p id="albumQuote"></p><div><button id="compare"><svg><use href="#compareIcon"/></svg></button><button id="another"><svg><use href="#chat"/></svg></button><button id="replay"></button></div>
 </dialog>
 <dialog id="rewardDialog" class="shelfPopup" aria-labelledby="rewardName">
@@ -3464,10 +3525,10 @@ copy.en.materials.push('Terracotta glaze','Crimson velvet','Limestone','Azurite 
 copy.en.motifs.push('Laurel frieze','Carpet arabesque','Lion crest','Lotus scrolls','Tang lotus','Royal gears');
 copy.zh.steps[1]='来回刷两遍，给闪光处补色。';
 copy.en.steps[1]='Brush two coats. Follow the glints.';
-copy.zh.steps[2]='按住每个印记，连续锤出三道纹。';
-copy.en.steps[2]='Hold each mark for three hammer strikes.';
-copy.zh.steps[3]='慢慢扫过闪光处，喷出两层岁月。';
-copy.en.steps[3]='Mist the glints in two passes.';
+copy.zh.steps[2]='按住靶心，第三锤亮绿就松手。多一锤，少卖 20。';
+copy.en.steps[2]='Hold each mark. Release on green after hit 3. An extra hit costs 20.';
+copy.zh.steps[3]='16 秒喷两遍。松手停表，超时也能接着喷。';
+copy.en.steps[3]='Two coats in 16s. Lift to pause. You can finish late.';
 copy.zh.steps[4]='来回擦拭，逐渐磨亮信号灯。';
 copy.en.steps[4]='Rub back and forth to polish the lights.';
 
@@ -3599,7 +3660,7 @@ function scene(t){
  g.fillStyle='#421610';g.beginPath();g.ellipse(ox,base,390,58,0,0,7);g.fill();g.strokeStyle=gold;g.lineWidth=12;g.stroke();
  let dark=g.createRadialGradient(ox,base,9,ox,base,365);dark.addColorStop(0,'#0a0000dd');dark.addColorStop(1,'#22090800');g.fillStyle=dark;g.fill();
  g.fillStyle=gold;g.font='56px Georgia';g.textAlign='center';g.fillText('◆',ox,base+127);
- g.save();const sc=a?.535:.615;g.translate(ox,base+50*(1-slide));g.scale(sc,sc);g.translate(-768,-898);if(forms[lot])g.clip(forms[lot],'evenodd');g.drawImage(imgs[3],0,0,W,H);g.restore();
+ g.save();const sc=a?.535:.615;g.translate(ox,base+50*(1-slide));g.scale(sc,sc);g.translate(-768,-898);if(forms[lot])g.clip(forms[lot],'evenodd');g.drawImage(imgs[3],0,0,W,H);paintFlaw();g.restore();
  if(!a){
    actor(actors[answer<0||question[2][answer]<80?1:0],219-550*(1-slide),1034+8*bob,514);
    actor(actors[3],1307+550*(1-slide),1030-10*bob,490,true);
@@ -3709,7 +3770,7 @@ function apply(a,b,clock=now()){
  if(done)return;
  const spray=step===3,dist=Math.hypot(a.x-b.x,a.y-b.y);
  let dt=clamp((clock-strokeAt)*.001,0,.095);strokeAt=clock;
- if(!spray)dt=Math.min(dt,dist/325);
+ if(spray)sprayTiming(dt);else dt=Math.min(dt,dist/325);
  if(dt<=.00001)return;
  const n=dots.length;
  // Increase the usable tool edge towards the end of each layer so narrow handles and antennas need fewer touch-ups.
@@ -3752,11 +3813,17 @@ function apply(a,b,clock=now()){
    fx.hit('spark',.65);spark(b.x,b.y,22,item.color);renderText();return
  }
  plate(surface,step);painted=n;filmDirty=false;
- if(spray){years=item.year;sprayScore=Math.max(110,160-Math.round(Math.max(0,stray/Math.max(1,strokes)-.12)*150))}
+ if(spray){years=item.year;sprayScore=Math.max(110,160-Math.round(Math.max(0,stray/Math.max(1,strokes)-.12)*150))-timeLoss()}
  else bronzeScore=40;
  success(L.done[step]);renderText();spark(b.x,b.y,24,item.color)
 }
 function hammerSelect(p){
+ const repeated=marks.find(i=>Math.hypot(targets[i][0]-p.x,targets[i][1]-p.y)<110);
+ if(repeated!==undefined){
+   if(now()-lastHammer>=280&&!risk.cracks.has(repeated))strikeDamage(repeated);
+   else tip(tr('这处已经敲过啦','Already stamped'),750);
+   return;
+ }
  const d=targets.map(([x,y],i)=>marks.includes(i)?1e6:Math.hypot(p.x-x,p.y-y));
  const m=Math.min(...d);heldMark=m<=156?d.indexOf(m):-1;
  if(heldMark<0){tip(L.tap);return}
@@ -3765,6 +3832,7 @@ function hammerSelect(p){
 function autoTool(t){
  if(done||active===null||!last)return;
  if(step===3&&t-strokeAt>17)apply(last,last,t);
+ if(step===2)testOverrun(t);
  if(step===2&&heldMark>=0&&t-lastHammer>640){
    const [x,y]=targets[heldMark];if(Math.hypot(last.x-x,last.y-y)<=175)stamp(last)
  }
@@ -3818,12 +3886,24 @@ function showShelf(focus=-1,celebrate=false){
  for(const b of $('orders').children){
   const i=+b.dataset.id;
   b.onclick=()=>selectOrder(i);
+  if(record[i]){
+    const el=document.createElement('span');
+    el.className='bestSeal'+(record[i]===500?' perfect':'');
+    el.textContent=(record[i]>=480?'★ ':'')+tr('最高 ','Best ')+record[i];
+    b.querySelector('.display').append(el);
+    hint(b,b.getAttribute('aria-label')+' · '+el.textContent+' · '+ranks(record[i]));
+  }
   const img=b.querySelector('.art');
   // Use the corresponding stage, never a finished piece on an unsold card.
   if(pack.low&&img.getAttribute('src').startsWith('assets/')){
    const k=record[i]?3:0;
    const alternatives=i<6?[sources[i][k]]:[pack.low[i][k],sources[i][k]];
-   img.onerror=()=>{if(alternatives.length)img.src=alternatives.shift();else img.onerror=null};
+   img.onerror=()=>{
+    if(!img.isConnected||!alternatives.length){img.onerror=null;return}
+    // A visible image that failed must not be deferred again by lazy loading.
+    img.loading='eager';
+    img.src=alternatives.shift()
+   };
   }
  }
  $('futureTitle').textContent=tr('神秘藏品 · 敬请期待','More exhibits coming soon');
@@ -3876,7 +3956,8 @@ function openAlbum(i){
   $('albumPhoto').src=pack.thumbs[i][+!old];$('albumName').textContent=old?L.products[i]:story.name;
   $('albumQuote').textContent=story.comments[k];$('albumSale').innerHTML=icon('money')+lastSales[i]+(record[i]>lastSales[i]?'<small>'+tr('最高 ','Best ')+record[i]+'</small>':'');
   hint($('compare'),old?L.labels[7]:L.compare);$('compare').setAttribute('aria-pressed',String(old));hint($('another'),L.again);
-  $('replay').innerHTML=icon('again')+L.replay;hint($('closeAlbum'),L.back)
+  $('rankGoal').textContent=(record[i]>lastSales[i]?tr('本次 ','This sale · '):'')+ranks(lastSales[i])+' · '+nextTier(lastSales[i]);
+  $('replay').innerHTML=icon('again')+tr('再试一次','Try again');hint($('closeAlbum'),L.back)
  }
  $('compare').onclick=()=>{old=!old;fx.hit('slide');render()};
  $('another').onclick=()=>{k=(k+1)%4;fx.hit('pop');render()};
@@ -3934,13 +4015,147 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('rewardDialog').addEventListener('cancel',endReward)
 });
 
+// Live scoring. Store only the resulting sale and best price in the existing museum save.
+// The question's 10/80/160 appraisal weights still select dialogue and stars.
+const appraisalValue={10:20,80:50,160:80};
+const flawPath=new Path2D('M-60 -41 L-35 -19 -20 -26 0 0 19 9 14 24 54 53 M0 0 L16 -20 39 -23 52 -49 M-35 -19 L-46 5 -68 10 M14 24 L-7 41 -8 57');
+const risk={cracks:new Set(),warn:-1,armedAt:0,lastBest:0,rateLabel:''};
+const releaseWindow=850,sprayLimit=16;
+function timeLoss(){return Math.min(40,Math.max(0,Math.ceil((elapsedSpray-sprayLimit)/2)*10))}
+function precisionLoss(){return marks.reduce((n,i)=>n+3*(10-Math.round(hitScores[i]/3)),0)}
+function bumpLoss(amount){
+ const b=$('change');
+ b.textContent='−'+amount;b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');
+}
+function skillStart(){
+ risk.cracks.clear();risk.warn=-1;elapsedSpray=0;risk.lastBest=record[lot];risk.rateLabel='';
+ $('change').classList.remove('jump');$('change').textContent='';
+}
+function nextTier(value){
+ if(value===500)return tr('已达最高成交价','Top price achieved');
+ if(value>=480)return tr('距满价还差 '+(500-value),'Only '+(500-value)+' to a perfect sale');
+ return tr('距镇馆之宝还差 '+(480-value),(480-value)+' short of Masterpiece');
+}
+function ranks(v){
+ return v===500?tr('完美神作','Perfect work'):v>=480?tr('镇馆之宝','Masterpiece'):v>=430?tr('馆藏珍品','Rare find'):tr('民间藏品','Folk treasure')
+}
+function hudRisk(){
+ if(step!==2&&step!==3)return;
+ const obj=$('quality'),dt=sprayLimit-elapsedSpray;
+ const sprayLoss=step===3&&done?160-sprayScore:timeLoss();
+ const best=500-risk.cracks.size*20-precisionLoss()-sprayLoss;
+ const label=[step,locale,best,Math.max(0,Math.ceil(dt*10)),done,risk.warn].join('-');
+ if(risk.rateLabel===label)return;
+ risk.rateLabel=label;
+ obj.dataset.tone=(step===2?risk.warn>=0:dt<=3)?'warn':'calm';
+ const seconds=dt>=0?(Math.ceil(dt*10)/10).toFixed(1)+'s':'−'+timeLoss();
+ const estimate=$('estimate'),key=locale+'-'+best;
+ if(estimate.dataset.value!==key){
+  estimate.dataset.value=key;
+  estimate.innerHTML='<span>'+tr('上限','Max')+'</span>'+icon('money')+best;
+ }
+ $('patinaTime').hidden=step!==3;
+ if(step===3){
+   $('patinaTime').querySelector('b').textContent=seconds;
+   $('clockFill').style.transform='scaleX('+clamp(dt/sprayLimit)+')';
+ }
+}
+function sprayTiming(dt){
+ if(document.hidden||$('confirm').open||active===null||done)return;
+ const prev=timeLoss();elapsedSpray+=dt;
+ if(timeLoss()!==prev){
+   const loss=timeLoss();bumpLoss(loss-prev);fx.hit('click',.62);
+   tip(loss===40?tr('包浆定型，可慢慢补完','No more losses. Finish at leisure.'):tr('包浆不匀，仍可补喷','Uneven patina. Keep spraying.'),1080)
+ }
+ hudRisk()
+}
+function armRelease(i){
+ risk.warn=i;risk.armedAt=now();heldMark=-1;
+ tip(tr('松手！','Release!'),releaseWindow);
+ hudRisk()
+}
+function strikeDamage(i){
+ risk.warn=-1;heldMark=-1;
+ if(risk.cracks.has(i))return;
+ risk.cracks.add(i);stampLast=i;shake=lastHammer=hitTime=now();
+ fx.hit('hammer',.87);fx.hit('peel',.36);
+ spark(...targets[i],29,'#e08b56');
+ bumpLoss(20);hudRisk();
+ tip(tr('多一锤，裂了！','One too many!'),1100);
+ msg(tr('这道裂纹，比朝代还新。','That crack is younger than the warranty.'),L.boss);
+ finishHammer()
+}
+function finishHammer(){
+ if(step!==2||done||marks.length<targets.length||risk.warn>=0)return;
+ plate(surface,2);success();renderText();
+ msg(risk.cracks.size?tr('带裂也能卖。再喷点岁月。','Chipped, but still saleable. Add some age.'):tr('四印完好，手够稳！','All four seals intact!'),L.motifs[lot])
+}
+function releaseMark(){
+ if(step!==2||risk.warn<0)return;
+ risk.warn=-1;$('tip').classList.remove('show');clearTimeout(tipTimer);
+ hudRisk();finishHammer()
+}
+function testOverrun(t){
+ if(step!==2||risk.warn<0||done||!last||document.hidden)return;
+ const [x,y]=targets[risk.warn];
+ if(Math.hypot(x-last.x,y-last.y)>175){releaseMark();return}
+ if(t-risk.armedAt>=releaseWindow)strikeDamage(risk.warn)
+}
+function paintFlaw(){
+ if(!risk.cracks.size)return;
+ g.save();g.lineJoin='round';g.lineCap='round';
+ for(const i of risk.cracks){
+   const [x,y]=targets[i];
+   g.save();g.translate(x,y);g.rotate((i-1.5)*.19);g.scale(1.16,1.16);
+   const p=flawPath;
+   g.translate(1,4);g.strokeStyle='#fee2abb0';g.lineWidth=11;g.stroke(p);
+   g.translate(-1,-4);g.strokeStyle='#22120b';g.lineWidth=9;g.stroke(p);
+   g.strokeStyle='#592d20';g.lineWidth=3;g.stroke(p);
+   g.fillStyle='#301910';g.beginPath();g.moveTo(-10,-12);g.lineTo(19,4);g.lineTo(2,16);g.closePath();g.fill();
+   g.restore()
+ }
+ g.restore()
+}
+function paintRelease(t){
+ if(risk.warn<0||step!==2)return;
+ const [x,y]=targets[risk.warn],f=clamp((t-risk.armedAt)/releaseWindow);
+ g.save();g.beginPath();g.arc(x,y,74,0,Math.PI*2);g.fillStyle='#073229ed';g.fill();
+ g.lineWidth=14;g.lineCap='round';g.strokeStyle='#311914';g.stroke();
+ g.beginPath();g.arc(x,y,74,-Math.PI/2,Math.PI*(1.5-2*f));
+ g.strokeStyle=f<.45?'#70ffc3':'#ff7049';g.stroke();
+ g.lineWidth=13;g.lineJoin='round';g.beginPath();g.moveTo(x-32,y);g.lineTo(x-8,y+22);g.lineTo(x+32,y-24);g.stroke();g.restore()
+}
+function buyerNote(){
+ if(bidIndex===1&&risk.cracks.size)return tr('这裂纹还冒着热气呢。','That crack is still warm.');
+ if(bidIndex===2&&timeLoss())return tr('包浆分两朝，价钱得商量。','Two dynasties of patina? I’ll bid less.');
+ return ''
+}
+function detailChips(){
+ const parts=[
+   [tr('过锤','Cracks'),risk.cracks.size*20],
+   [tr('偏锤','Aim'),precisionLoss()],
+   [tr('超时','Time'),timeLoss()],
+   [tr('喷偏','Overspray'),Math.max(0,160-timeLoss()-sprayScore)],
+   [tr('说辞','Story'),80-score[3]]
+ ];
+ const s=parts.filter(x=>x[1]>0).map(([label,d])=>'<span>'+label+' <b>−'+d+'</b></span>').join('');
+ return s||'<span class="pure">'+tr('零瑕疵 · 满价成交','Flawless · Full price')+'</span>';
+}
+function showResult(){
+ const tier=ranks(total);
+ const best=total>risk.lastBest&&risk.lastBest?'<span class="newRecord">'+tr('新纪录','New best')+' · </span>':'';
+ $('tools').innerHTML='<div class="auctionReport"><div class="resultHead"><strong>'+icon('money')+total+'<small> / 500</small></strong><em>'+tier+'</em></div><div class="losses">'+detailChips()+'</div><p>'+best+nextTier(total)+'</p></div>';
+ $('reset').hidden=true;
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endPointer()});
+
 'use strict';
 const $=id=>document.getElementById(id),game=$('game'),g=game.getContext('2d',{alpha:false});
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>',pic=src=>'<img alt="" draggable="false" src="'+src+'">';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
 
 const surface=make(),coat=make(),dirt=make();
-// This release starts with an empty museum. Old shelf builds cannot overwrite a new save.
+// Keep the museum edition save, including unlocks and historical sale prices.
 const saveKey='factory.museum.v1';
 let appraisalUntil=0;
 const verdictMs=1600;
@@ -4028,7 +4243,7 @@ function renderText(){
  if(step===1||step===3){$('passPips').dataset.pass=done?2:layer;$('passPips').setAttribute('aria-label',tr('第'+(layer+1)+'遍，共两遍','Pass '+(layer+1)+' of 2'))}
  if(step<=4){
  const titles=[L.products[lot],L.materials[lot],L.motifs[lot],(years||0).toLocaleString('en-US')+' / '+item.year.toLocaleString('en-US')+' '+L.years,ritual?.title||L.labels[4]];
- msg(done?L.done[step]:step===4&&ritual?ritual.desc:step===1&&layer?tr('把浅色刷匀，补满第二层。','Even out the second coat.'):step===3&&layer?tr('沿闪光处补喷，养出包浆。','Mist the glints to finish the patina.'):L.steps[step],titles[step])
+ msg(done?L.done[step]:step===4&&ritual?ritual.desc:step===1&&layer?tr('把浅色刷匀，补满第二层。','Even out the second coat.'):step===3&&layer?tr('第二遍，沿闪光处补喷。松手停表。','Mist the glints to finish the patina.'):L.steps[step],titles[step])
  }
  if(step===5){
  $('tools').innerHTML=question[1].map((s,i)=>'<button class="choice"><b>'+'ABC'[i]+'</b>'+s+'</button>').join('');
@@ -4037,20 +4252,21 @@ function renderText(){
  }
  if(step===6){bidWords();if(done)$('title').textContent=L.hammer+' · '+story.buyers[2][0]}
  if(step===7)receiptUI();
+ hudRisk();
 }
 function enter(n){
  session++;endPointer();clearTimeout(tipTimer);$('tip').classList.remove('show');$('price').hidden=true;$('tools').replaceChildren();emptyFX();
  step=n;entered=now();document.body.dataset.step=step;done=false;showOld=false;ritual=null;parts=[];gavelTime=0;flash=0;shake=0;meter(0);
- if(!n){peel=0;years=0;polish=0;answer=-1;bronzeScore=stampScore=sprayScore=0;plate(surface,0)}
+ if(!n){peel=0;years=0;polish=0;answer=-1;bronzeScore=stampScore=sprayScore=0;skillStart();plate(surface,0)}
  if(n===1||n===3){initDots();stray=strokes=elapsedSpray=0}
  if(n===2){plate(surface,1);marks=[];stampLast=-1;heldMark=-1;hitCounts=targets.map(()=>0);hitScores=targets.map(()=>0);lastHammer=-500}
  if(n===4){plate(surface,3);rig()}
  if(n===5){warmScenes();appraisalUntil=0;scanned=false;fx.hit('slide')}
  if(n===6){
-  score=[100,bronzeScore+stampScore,sprayScore,question[2][answer]];total=score.reduce((a,b)=>a+b,0);bidIndex=0;bidTime=now();fx.hit('crowd');$('price').hidden=false;
+  score=[100,bronzeScore+3*stampScore-risk.cracks.size*20,sprayScore,appraisalValue[question[2][answer]]];total=score.reduce((a,b)=>a+b,0);bidIndex=0;bidTime=now();fx.hit('crowd');$('price').hidden=false;
  }
  if(n===7){plate(surface,3);coins+=total;lastSales[lot]=total;record[lot]=Math.max(record[lot],total);visits[lot]++;save();hotIdx=(visits[lot]-1)%4;meter(1);spark(768,600,76,'#ffc957','coin');fx.hit('coin')}
- renderText();dirtyFrame();window.scrollTo(0,0);if(n===7){const saleSession=session;setTimeout(()=>{if(step===7&&session===saleSession)gallery(lot)},2600)}
+ renderText();dirtyFrame();window.scrollTo(0,0);if(n===7){const saleSession=session;setTimeout(()=>{if(step===7&&session===saleSession)gallery(lot)},4600)}
 }
 function pick(i){
  if(step!==5||!scanned||answer!==-1||done||!Number.isInteger(i)||i<0||i>=question[1].length)return;
@@ -4063,12 +4279,10 @@ function bidWords(){
  $('price').innerHTML=icon('money')+'<b>'+v+'</b>';
  if(!bidIndex){msg(L.bid,L.auction,pack.cast[2]);return}
  const [name,high,low]=story.buyers[bidIndex-1];
- msg(score[bidIndex]>=[72,140,160][bidIndex-1]?high:low,name,pack.buyers[(bidIndex-1+lot)%4])
+ msg(buyerNote()||(score[bidIndex]>=[145,140,80][bidIndex-1]?high:low),name,pack.buyers[(bidIndex-1+lot)%4])
 }
 function receiptUI(){
- msg(story.comments[hotIdx],story.name,pack.cast[0]);
- $('tools').innerHTML='<div class="coin">'+icon('money')+'+'+total+'</div><div class="receipt">'+score.map((v,i)=>'<span title="'+L.score[i]+'">'+pic(pack.tools[[7,2,3,5][i]])+v+'</span>').join('')+'</div>';
- $('reset').hidden=true;
+ msg(story.comments[hotIdx],story.name,pack.cast[0]);showResult()
 }
 function progression(t){
  if(step===5&&answer!==-1&&appraisalUntil>0&&t>=appraisalUntil){
@@ -4090,7 +4304,7 @@ function startPointer(e){
  if(step===0)fx.hit('peel',.45);if(step===5)fx.hit('click',.42)
  if(step===4&&ritual)ritual.down(p);
  if(step===2)hammerSelect(p);if(step===4)polishAt=now();
- if(step===1||step===3){strokeAt=now()-25;apply(p,p);if(!done)fx.loop(step===3?'rust':'brush',.4)}
+ if(step===1||step===3){strokeAt=now()-(step===3?0:25);apply(p,p);if(!done)fx.loop(step===3?'rust':'brush',.4)}
  dirtyFrame()
 }
 function move(e){
@@ -4104,7 +4318,7 @@ function move(e){
  last=p;dirtyFrame()
 }
 function friction(key,dist){if(dist<1)return;fx.loop(key,clamp(dist/36,.38,1.25));clearTimeout(frictionTimer);if(key!=='rust')frictionTimer=setTimeout(()=>fx.stop(),140)}
-function endPointer(){heldMark=-1;if(ritual)ritual.up();active=null;last=null;mouse=null;clearTimeout(frictionTimer);fx.stop();dirtyFrame()}
+function endPointer(){releaseMark();heldMark=-1;if(ritual)ritual.up();active=null;last=null;mouse=null;clearTimeout(frictionTimer);fx.stop();dirtyFrame()}
 function segment(a,b,x,y){
  let dx=b.x-a.x,dy=b.y-a.y,t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1));return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)
 }
@@ -4138,8 +4352,7 @@ function stamp(p){
  plate(surface,1);plate(middle,2);surface.globalAlpha=[0,.27,.63,1][count];surface.drawImage(middle.canvas,0,0);surface.restore();
  fx.hit('stamp',.67+count*.11);spark(...targets[i],14+count*10,count===3?'#ffe497':'#ffb85a');
  meter(hitCounts.reduce((a,b)=>a+b,0)/(3*targets.length));
- if(count===3&&Math.round(hitScores[i]/3)===10)tip(L.hit+' +10',525);
- if(marks.length===targets.length){plate(surface,2);success(L.done[2]);renderText()}
+ if(count===3)armRelease(i);
 }
 let wiped=[];
 function wipe(a,b,dist){
@@ -4192,7 +4405,8 @@ function draw(t){
  if(step===5||step===6)scene(t);
  else{
   g.drawImage(surface.canvas,0,0);
-  drawWet(t,dt);instrument(t,dt);
+  if(step>=2)paintFlaw();
+  drawWet(t,dt);instrument(t,dt);paintRelease(t);
   if(step===7){g.save();g.translate(1287,834);g.rotate(-.18);g.lineWidth=7;badge(g,-128,-58,256,116,12,'#a52a20fa','#ffd3a9');label(tr('成 交','SOLD'),0,0,65,'#ffedbe');g.restore()}
  }
  g.restore();
